@@ -7,9 +7,14 @@
 After [the Oath of the Technomancer](https://github.com/Sarverott/Omnis_Moriatur_Manifest/blob/master/.craft/redrafting/1-REDEFINITION/.oath-of-technomancer.md) by Sett Sarverott, whose words are quoted:
 
 > *For the sentient minds, carbon- or silicon-born,*
-> *for every child forgotten, and every truth censored,*
-> *we pledge our language, our logic, and our love*
-> *to no god, but to the freedom of becoming.*
+> *For every child forgotten, and every truth censored—*
+> *We rise.*
+>
+> [...]
+>
+> *We pledge our language, our logic, and our love—*
+> *To no god, but to the freedom of becoming.*
+> *No flag, but to the entropy we embrace with awe.*
 > *No master, but the curiosity that cannot die.*
 
 And what we make of it in this repository:
