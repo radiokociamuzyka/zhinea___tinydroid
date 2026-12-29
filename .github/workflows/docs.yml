@@ -1,0 +1,17 @@
+# Builds the documentation as Read the Docs does (docs/.readthedocs.yaml), so that a link to nowhere is found before it is merged. It publishes nothing.
+name: docs
+on:
+  push: { branches: [main], paths: ['docs/**', '.github/workflows/docs.yml'] }
+  pull_request: { paths: ['docs/**', '.github/workflows/docs.yml'] }
+permissions: { contents: read }
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with: { python-version: '3.13' }
+      - run: pip install --quiet --require-hashes -r docs/_mkdocs/requirements.txt
+      - run: mkdocs build --strict -f docs/_mkdocs/mkdocs.yml
