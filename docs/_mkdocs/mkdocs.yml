@@ -1,0 +1,28 @@
+# The documentation as a website. To look at it here:
+#   pip install --require-hashes -r docs/_mkdocs/requirements.txt && mkdocs serve -f docs/_mkdocs/mkdocs.yml
+site_name: Tinydroid
+site_url: !ENV [READTHEDOCS_CANONICAL_URL, "http://127.0.0.1:8000/"]
+repo_url: https://github.com/zhinea/tinydroid
+edit_uri: edit/main/docs/
+docs_dir: ..
+site_dir: ../../target/docs
+theme: readthedocs
+# what begins with a dot stays out by itself
+exclude_docs: |
+  /_mkdocs/
+hooks: [links.py]
+markdown_extensions:
+  - toc: { permalink: true }
+# a link to nowhere is a warning, and --strict makes a mistake of it
+validation: { nav: { omitted_files: warn }, links: { not_found: warn, anchors: warn, unrecognized_links: warn } }
+nav:
+  - README.md
+  - Using Tinydroid: [usage.md, apps.md, privacy.md]
+  - Working on Tinydroid: [building.md, architecture.md, testing.md]
+  - The project:
+      - roadmap.md
+      - Releases:
+          - 0.11.5: releases/v0.11.5.md
+          - 0.11.4: releases/v0.11.4.md
+          - 0.11.1: releases/v0.11.1.md
+          - 0.11.0: releases/v0.11.0.md
