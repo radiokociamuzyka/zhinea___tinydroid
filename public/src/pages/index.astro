@@ -1,0 +1,81 @@
+---
+import banner from "../../../assets/banner.svg?url";
+import mascot from "../../../assets/mascot.svg?url";
+const repo = "https://github.com/zhinea/tinydroid";
+const docs = `${repo}/blob/main/docs`;
+// a fork publishes a preview, and says so
+const preview = import.meta.env.PUBLIC_REPOSITORY && import.meta.env.PUBLIC_REPOSITORY !== "zhinea/tinydroid" ? import.meta.env.PUBLIC_REPOSITORY : null;
+const about = "Tinydroid runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tinydroid: Android apps in 50 MB of RAM</title>
+    <meta name="description" content={about} />
+    {preview && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={mascot} />
+  </head>
+  <body>
+    {preview && <p class="preview">This is a preview from the fork {preview}. It is not the website of Tinydroid. <a href={repo}>The project itself</a></p>}
+    <main>
+      <h1><img src={banner} alt="Tinydroid: an entire Android emulator in 50 MB of RAM" width="1200" height="320" /></h1>
+      <p class="lead">{about} Start it, drag an APK into the window, and use the app.</p>
+      <p class="go">
+        <a class="button" href={`${repo}/releases/latest`}>Download</a>
+        <a href={`${docs}/usage.md`}>Documentation</a>
+        <a href={repo}>Source code</a>
+      </p>
+
+      <h2>The same app on the same Android 11</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col"><a href="https://f-droid.org/packages/net.gsantner.markor/">Markor</a>, open</th><th scope="col">Android Studio's emulator</th><th scope="col">Tinydroid</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Memory</th><td>2,962 MB</td><td>6 MB</td></tr>
+            <tr><th scope="row">On the disk</th><td>3.2 GB</td><td>120 MB</td></tr>
+            <tr><th scope="row">Virtualization</th><td>needed to be fast</td><td>not needed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>An app that somebody is using takes more: 25 MB on average over 84 open-source apps, Android included. <a href={`${docs}/usage.md#measurements`}>How this was measured</a></p>
+
+      <h2>What to expect</h2>
+      <p>Tinydroid is experimental. Most of the open-source apps that were tried work, some do not. There is no camera, no Bluetooth and nothing from Google Play, and a computer runs one device. <a href={`${docs}/apps.md`}>Which apps were tried</a>, <a href={`${docs}/usage.md#limitations`}>all limitations</a></p>
+      <p>Once a day the packages report how well Tinydroid ran, which apps crashed, and what kind of computer it runs on. The home screen says so before anything is sent. <a href={`${docs}/privacy.md`}>What is sent, and how to turn it off</a></p>
+
+      <h2>Taking part</h2>
+      <p>An app that does not work is the most useful report there is. <a href={`${repo}/blob/main/CONTRIBUTING.md`}>How to report, build, test and translate</a></p>
+    </main>
+    <footer>
+      <p>Free for personal and other noncommercial use, under the <a href={`${repo}/blob/main/LICENSE`}>PolyForm Noncommercial License 1.0.0</a>. Business use needs a <a href={`${repo}#license`}>paid license</a>.</p>
+      <p>Tinydroid is not affiliated with any token, coin or crypto community. Android is a trademark of Google LLC. Tinydroid is an independent project and has no connection with Google.</p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :root { color-scheme: light; --blue: #2747ff; --paper: #fff7ea; --ink: #15120e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 system-ui, sans-serif; }
+  main, footer { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+  h1 { margin: 0; }
+  h1 img { display: block; width: 100%; height: auto; }
+  h2 { margin: 3rem 0 0.75rem; font-size: 1.5rem; line-height: 1.25; }
+  p { max-width: 42rem; }
+  a { color: var(--blue); text-underline-offset: 0.15em; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .lead { font-size: 1.25rem; }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+  .button { padding: 0.65rem 1.4rem; border-radius: 0.8rem; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; }
+  .button:hover { background: var(--ink); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+  th, td { padding: 0.65rem 1rem 0.65rem 0; border-bottom: 1px solid #15120e33; }
+  tbody th { font-weight: 400; }
+  td:last-child { font-weight: 700; }
+  footer { font-size: 0.9375rem; }
+  .preview { max-width: none; margin: 0; padding: 0.6rem 1.5rem; background: var(--ink); color: var(--paper); }
+  .preview a { color: inherit; }
+</style>
