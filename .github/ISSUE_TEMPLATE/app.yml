@@ -1,6 +1,6 @@
 name: An app does not work
 description: It does not open, crashes, looks wrong or is slow
-labels: [app]
+labels: [bug]
 body:
   - type: input
     id: app
