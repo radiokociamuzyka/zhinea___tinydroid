@@ -1,0 +1,38 @@
+# Builds the website in public/ and publishes it on GitHub Pages. A pull request is only built. Publishing begins once somebody has turned Pages on: Settings, Pages, Source: GitHub Actions.
+name: pages
+on:
+  push: { branches: [main], paths: ['public/**', 'assets/**', '.github/workflows/pages.yml'] }
+  pull_request: { paths: ['public/**', 'assets/**', '.github/workflows/pages.yml'] }
+  workflow_dispatch:
+permissions: { contents: read }
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      ASTRO_TELEMETRY_DISABLED: 1
+      SITE: https://${{ github.repository_owner }}.github.io
+      BASE: /${{ github.event.repository.name }}
+      PUBLIC_REPOSITORY: ${{ github.repository }}
+    defaults: { run: { working-directory: public } }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with: { bun-version: 1.5.0 }
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        if: github.event_name != 'pull_request'
+        with: { path: public/dist }
+
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request' && github.event.repository.has_pages
+    runs-on: ubuntu-24.04
+    permissions: { pages: write, id-token: write }
+    concurrency: { group: pages }
+    environment: { name: github-pages, url: '${{ steps.pages.outputs.page_url }}' }
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
