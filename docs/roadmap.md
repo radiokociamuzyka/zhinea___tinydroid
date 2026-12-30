@@ -45,6 +45,7 @@ Nothing here has a date.
 
 ## Faster and smaller
 
+- `core/sqlite/sqlite3.c` is the file that sqlite.org publishes, unchanged, and more than half of all lines in this repository. It could be fetched when it is needed and compared with its checksum (`core/build.rs`), if building without a network stays possible.
 - The ARM64 translator: guessing where a function returns to, keeping registers across units, condition flags, the instructions for SHA (`core/src/a64/jit/`). Berberis and Digitalis below are worth reading for that.
 - Several cores for native code that works in short bursts (`core/src/hands.rs`).
 - Every app has its highest memory use in its first seconds. What is read or unpacked there only to be thrown away again?
