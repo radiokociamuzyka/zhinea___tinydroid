@@ -76,6 +76,8 @@ To try it under Wine (`sudo apt install wine64 wine xvfb`):
 
 `tools/web.sh` puts the page together in `web/www`: the program, the image as a pack that is loaded piece by piece, the apps that you name, and what the licences want beside them. All of it has to go onto the server. `NOTICE.txt` there lists the apps with their versions and where F-Droid keeps the source code of each; if it does not have an app, the script says so, and you have to add it. The program for Linux looks into them once, so that the page knows their names and icons. SQLite is compiled with `clang` for this target. Browsers give a page its storage only on `https` or on `localhost`.
 
+After a change of `web/www`, run `cargo tidy` before you commit. It checks and formats the page with [Biome](https://biomejs.dev), which it fetches once and compares with the checksum in `web/Cargo.toml`; `cargo tidy --check` changes nothing.
+
 Behind the address of the page, `?level=2` puts every message into its log, and `?forget` starts without what is stored.
 
 ## Packages

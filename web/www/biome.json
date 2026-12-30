@@ -1,0 +1,22 @@
+{
+  "root": true,
+  "files": { "includes": ["**", "!packs.json"] },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
+  "javascript": { "formatter": { "quoteStyle": "single", "arrowParentheses": "asNeeded" } },
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": { "enabled": true, "indentScriptAndStyle": false }
+  },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "style": { "useTemplate": "off" },
+      "complexity": { "noImportantStyles": "off" },
+      "suspicious": {
+        "noAssignInExpressions": "off",
+        "noGlobalAssign": "off",
+        "noRedundantUseStrict": "off"
+      }
+    }
+  }
+}

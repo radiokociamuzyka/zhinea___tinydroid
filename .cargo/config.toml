@@ -6,3 +6,7 @@ rustflags = ["-C", "target-cpu=x86-64-v2"]
 # (what translated code calls) would keep things there
 [target.x86_64-pc-windows-gnu]
 rustflags = ["-C", "target-cpu=x86-64-v2", "-C", "no-redzone=yes", "-C", "link-arg=-Wl,--stack,16777216"]
+
+# before a commit that touches web/www: check and format it. "cargo tidy --check" changes nothing
+[alias]
+tidy = ["run", "--quiet", "--package", "tidy", "--"]
